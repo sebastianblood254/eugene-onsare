@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISION | Free bots</title>
+  <link rel="stylesheet" href="assets/platform.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">V</span><span>VISION<span class="brand-dot">.</span></span></a>
+      <p class="sidebar-caption">TRADING WORKSPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="side-link" href="index.html"><span>▦</span>Dashboard</a>
+        <a class="side-link active" href="free-bots.html"><span>⌘</span>Free bots</a>
+        <a class="side-link" href="dcircles.html"><span>◉</span>D'Circles</a>
+        <a class="side-link" href="trade.html"><span>◌</span>Markets</a>
+        <a class="side-link" href="https://app.deriv.com/" target="_blank" rel="noopener noreferrer"><span>↗</span>DTrader <small>Deriv</small></a>
+        <a class="side-link" href="copy-trading.html"><span>⤴</span>Copy trading</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="connection-note"><span class="status-dot"></span><span>Public market feed<br /><small id="feed-status">Connecting to Deriv…</small></span></div><a class="side-link muted-link" href="broker.html">Connection details</a><p class="sidebar-disclaimer">VISION is an independent interface concept, not an official Deriv website.</p></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div><span class="eyebrow">STRATEGY LIBRARY</span><h1>Free bots</h1></div><div class="topbar-actions"><div class="account-switch" role="group" aria-label="Choose account mode"><button type="button" class="mode-button active" data-account-mode="demo" aria-pressed="true">Demo</button><button type="button" class="mode-button" data-account-mode="real" aria-pressed="false">Real</button></div><a class="button button-light" href="https://app.deriv.com/" target="_blank" rel="noopener noreferrer">Open Deriv ↗</a></div></header>
+      <main class="page-content">
+        <section class="content-hero"><div><p class="eyebrow">ONE FREE BOT</p><h2>Start with the 1% bot.</h2><p>The 1% bot is the only strategy in the free catalog. Review its blocks and test it in demo mode before considering any real trading.</p></div><a class="button button-primary" href="/index.html">Open BotNexa workspace</a></section>
+        <section class="section-block"><div class="section-heading"><div><p class="eyebrow">FREE BOT</p><h2>1% bot</h2></div></div>
+          <div class="cards-grid">
+            <article class="info-card"><span class="card-kicker">BOTNEXA · XML</span><h3>1% bot</h3><p>Download the original bot file, then inspect its blocks in the workspace before running it. The name is not a profit guarantee.</p><a class="button button-outline" href="/assets/bots/free-dbots/1%25%20bot.xml" download="1% bot.xml">Download XML</a></article>
+          </div>
+        </section>
+        <div class="subtle-note"><strong>Before running:</strong> inspect the bot's blocks and test in demo mode first. Trading can result in losses; this page does not connect account credentials or execute trades.</div>
+      </main>
+      <footer class="page-footer">Bot examples can lose money when used for trading. Past or simulated results do not guarantee future outcomes.</footer>
+    </div>
+  </div>
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+  <script src="/api/config.js"></script><script src="assets/platform.js"></script>
+</body>
+</html>

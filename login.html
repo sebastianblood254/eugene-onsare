@@ -1,59 +1,68 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VISION.COM | Login</title>
-  <link rel="stylesheet" href="assets/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="Securely connect your Deriv account to the VISION trading workspace.">
+  <title>Log in | VISION</title>
+  <link rel="stylesheet" href="/assets/auth.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">VISION.COM</a>
-      <nav class="site-nav">
-        <a href="index.html" class="nav-item">Dashboard</a>
-        <a href="trade.html" class="nav-item">Trade</a>
-        <a href="broker.html" class="nav-item">Broker</a>
-        <a href="kyc.html" class="nav-item">KYC</a>
-        <a href="signup.html" class="nav-item">Sign Up</a>
-        <a href="login.html" class="nav-item active">Login</a>
-      </nav>
+  <main class="auth-shell">
+    <header class="auth-header">
+      <a class="brand" href="/" aria-label="VISION home">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VISION<span class="brand-dot">.</span></span>
+      </a>
+      <a class="back-link" href="/index.html">Back to workspace <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <div class="auth-layout">
+      <section class="welcome-panel login-panel" aria-labelledby="login-title">
+        <div class="welcome-orbit orbit-one"></div>
+        <div class="welcome-orbit orbit-two"></div>
+        <div class="welcome-content">
+          <p class="eyebrow"><span class="live-dot"></span> VISION WORKSPACE</p>
+          <h1 id="login-title">Welcome back<span>.</span></h1>
+          <p class="welcome-copy">Sign in to explore your workspace, market tools, and demo trading features.</p>
+          <a class="provider-button" id="login-action" href="/api/deriv/oauth/start">
+            <span class="provider-symbol" aria-hidden="true">D</span>
+            <span>Continue with Deriv</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="panel-secure-note">
+            <span class="lock-icon" aria-hidden="true">✓</span>
+            <p>Your Deriv password stays with Deriv. VISION never asks for it.</p>
+          </div>
+          <div class="panel-divider"><span>OR</span></div>
+          <a class="panel-token-link" href="/index.html?openTokenLogin=1">Continue with a Deriv API token <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="panel-caption">Market data is informational. Derivatives involve risk.</p>
+      </section>
+
+      <section class="form-panel signup-panel" aria-labelledby="signup-title">
+        <div class="auth-card">
+          <div class="card-mark" aria-hidden="true">+</div>
+          <p class="eyebrow card-eyebrow">NEW TO DERIV?</p>
+          <h2 id="signup-title">Create your account</h2>
+          <p class="card-copy">Get started with a Deriv account, then return to your VISION workspace.</p>
+          <a class="provider-button" href="/api/deriv/oauth/start?prompt=registration">
+            <span class="provider-symbol" aria-hidden="true">D</span>
+            <span>Sign up with Deriv</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="secure-note">
+            <span class="lock-icon" aria-hidden="true">✓</span>
+            <p>Account registration is handled securely by Deriv.</p>
+          </div>
+          <p class="switch-copy">Already have an account? <a href="#login-action">Log in with Deriv <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <p class="legal-copy">VISION does not collect your Deriv password or identity documents. Demo tools only.</p>
+      </section>
     </div>
-  </header>
 
-  <main class="container page-content auth-page">
-    <section class="page-hero">
-      <h1>Welcome back</h1>
-      <p>Login to your Vision trading account to continue to broker integration, KYC status, and market tools.</p>
-    </section>
-
-    <section class="auth-content">
-      <form id="loginForm" class="auth-form">
-        <h2>Login</h2>
-        <label>Email address<input type="email" name="email" placeholder="you@vision.com" required /></label>
-        <label>Password<input type="password" name="password" placeholder="Enter your password" required /></label>
-        <button class="button button-primary" type="submit">Login</button>
-      </form>
-
-      <div id="loginSuccess" class="status-card" hidden>
-        <h2>Success</h2>
-        <p>You are now logged in to Vision. Continue to the broker page for account access and market updates.</p>
-        <a class="button button-secondary" href="broker.html">Go to Broker</a>
-      </div>
-    </section>
-
-    <section class="details">
-      <h2>Need an account?</h2>
-      <p>If you do not have an account yet, signup to create your Vision trading profile and start verification.</p>
-      <a class="button button-secondary" href="signup.html">Create account</a>
-    </section>
+    <footer class="auth-footer"><span>© VISION</span><span>Demo tools only · Review risk before trading</span></footer>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>VISION.COM • Secure login prototype for the trading portal.</p>
-    </div>
-  </footer>
-  <script src="assets/script.js"></script>
 </body>
 </html>

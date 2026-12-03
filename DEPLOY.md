@@ -29,8 +29,8 @@
 
 ## What's in this commit
 
-- `login.html` — Login page with form validation
-- `signup.html` — Signup page
+- `/login.html` — Legacy URL redirects directly to Deriv OAuth
+- `/signup.html` — Legacy URL redirects directly to Deriv OAuth registration
 - `broker.html` — Sample broker API integration page
 - `server.js` — Node/Express backend with:
   - Signup endpoint
@@ -39,7 +39,7 @@
   - Broker quote endpoint
 - `package.json` — Node project dependencies
 - `README.md` — Local dev and deployment instructions
-- `assets/script.js` — Updated with form handlers
+- `assets/sections.js` — Workspace navigation, theme, and Deriv authorization controls
 - `.gitignore` — Exclude node_modules and OS files
 
 ## Deploy to production
@@ -63,7 +63,7 @@
 1. Push to GitHub
 2. Go to render.com and create new Web Service
 3. Connect your GitHub repo
-4. Set Build Command: `npm install`
+4. Set Build Command: `npm install && npm run bot-builder:install && npm run bot-builder:build` (use Node 22.x or 24.x for the Bot Builder build)
 5. Set Start Command: `npm start`
 
 ### Option D: Deploy to custom domain `vision.com`
@@ -77,6 +77,10 @@
 
 ```powershell
 npm install
+npm run bot-builder:install
+npm run bot-builder:build
 npm start
 # Open http://localhost:3000
 ```
+
+Register only the VISION server callback, `https://<your-domain>/api/deriv/oauth/callback`, with Deriv. The embedded Bot Builder shares that server-side session and does not use a separate OAuth callback. Build the React app with `npm run bot-builder:build`; live-account bots can place real-money trades, so test with a demo account first.

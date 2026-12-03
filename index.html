@@ -1,176 +1,659 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VISION.COM | Trade with confidence</title>
-  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="theme-color" content="#080b14" />
+  <title>VISION | Trading workspace</title>
+  <link rel="stylesheet" href="assets/platform.css" />
 </head>
-<body>
-  <header class="site-header">
-    <div class="header-top">
-      <div class="header-brand">
-        <a class="brand" href="index.html">🎯 VISION.COM</a>
-        <span class="tagline">Powered by Deriv</span>
-      </div>
-      <div class="header-right">
-        <div class="cashier-panel">
-          <div class="cashier">
-            <span class="balance">Demo: <strong id="demo-balance">10,000.00 USD</strong></span>
-            <span class="currency">Real: <strong id="real-balance">0.00 USD</strong></span>
-          </div>
-          <div class="cashier-actions">
-            <button class="button button-secondary" id="depositBtn" type="button">Deposit</button>
-            <button class="button button-secondary" id="withdrawBtn" type="button">Withdraw</button>
-          </div>
-        </div>
-        <div class="cta-buttons">
-          <a href="login.html" class="button button-secondary">Log in</a>
-          <a href="signup.html" class="button button-primary">Sign up</a>
-        </div>
+
+<body class="tools-page">
+  <header class="workspace-topbar">
+    <button class="workspace-brand" id="workspace-menu-button" type="button" aria-expanded="false"
+      aria-controls="workspace-sidebar" aria-label="Open workspace menu">
+      <span class="workspace-brand-mark" aria-hidden="true">V</span>
+      <span>VISION</span>
+    </button>
+    <div class="workspace-deriv-account" id="workspace-deriv-account" hidden>
+      <button class="workspace-account-summary" id="workspace-account-switcher" type="button" aria-expanded="false"
+        aria-haspopup="listbox" aria-controls="workspace-account-list" disabled>
+        <span class="workspace-account-type-row">
+          <span id="workspace-account-type">Demo account</span>
+          <svg id="workspace-account-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false" hidden>
+            <path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+              stroke-width="1.5"></path>
+          </svg>
+        </span>
+        <strong class="workspace-account-balance" id="workspace-account-balance"></strong>
+      </button>
+      <div class="workspace-account-list" id="workspace-account-list" role="listbox" aria-label="Deriv accounts" hidden>
       </div>
     </div>
-    <nav class="site-nav">
-      <a href="index.html" class="nav-item active">Dashboard</a>
-      <a href="trade.html" class="nav-item">Trade</a>
-      <a href="broker.html" class="nav-item">Broker</a>
-    </nav>
+    <div class="workspace-actions">
+      <nav class="workspace-account-nav" aria-label="Account">
+        <a class="workspace-account-link" id="workspace-login" href="/login.html">Log in</a>
+        <button class="workspace-account-link" id="workspace-token-login" type="button">Use API token</button>
+        <a class="workspace-account-link" id="workspace-signup" href="/signup.html">Sign up</a>
+      </nav>
+      <button class="workspace-transfer-button" id="workspace-transfer" type="button" hidden>Transfer</button>
+      <span class="workspace-auth-status" id="workspace-auth-status" role="status" aria-live="polite" hidden></span>
+    </div>
   </header>
-
-  <main class="dashboard-layout">
-    <div class="dashboard-main">
-      <section class="dashboard-section">
-        <h2>Create Your Trading Strategy</h2>
-        <p>Import a bot from your computer or Google Drive, build it from scratch, or start with a quick strategy.</p>
-        <div class="strategy-cards">
-          <a href="#" class="strategy-card">
-            <div class="card-icon">💻</div>
-            <div class="card-label">My Computer</div>
-          </a>
-          <a href="#" class="strategy-card">
-            <div class="card-icon">☁️</div>
-            <div class="card-label">Google Drive</div>
-          </a>
-          <a href="trade.html" class="strategy-card">
-            <div class="card-icon">🤖</div>
-            <div class="card-label">Bot Builder</div>
-          </a>
-          <a href="#" class="strategy-card">
-            <div class="card-icon">⚡</div>
-            <div class="card-label">Quick Strategy</div>
-          </a>
+  <div class="workspace-sidebar-backdrop" id="workspace-sidebar-backdrop" hidden></div>
+  <aside class="workspace-sidebar" id="workspace-sidebar" aria-label="Workspace menu" aria-hidden="true">
+    <div class="workspace-sidebar-heading">
+      <div class="workspace-sidebar-brand"><span class="workspace-brand-mark"
+          aria-hidden="true">V</span><strong>VISION</strong></div>
+      <button class="workspace-sidebar-close" id="workspace-sidebar-close" type="button"
+        aria-label="Close workspace menu">×</button>
+    </div>
+    <nav class="workspace-sidebar-account" aria-label="Account">
+      <button class="workspace-sidebar-link workspace-logout" id="workspace-logout" type="button" hidden>Log
+        out</button>
+    </nav>
+    <div class="workspace-sidebar-spacer"></div>
+    <div class="workspace-sidebar-preferences">
+      <button class="workspace-sidebar-link" id="theme-toggle" type="button" aria-pressed="false"
+        aria-label="Switch to light mode">☀ Light mode</button>
+    </div>
+  </aside>
+  <dialog class="api-token-dialog" id="api-token-dialog" aria-labelledby="api-token-title">
+    <form class="api-token-dialog-form" id="api-token-form">
+      <div class="api-token-dialog-heading">
+        <div>
+          <p class="tool-eyebrow">DERIV ACCESS</p>
+          <h2 id="api-token-title">Sign in with API token</h2>
         </div>
-      </section>
+        <button class="dialog-close" type="button" id="api-token-close" aria-label="Close API token dialog">×</button>
+      </div>
+      <label class="tool-field" for="api-token-value">Personal Access Token
+        <input id="api-token-value" name="token" type="password" maxlength="8192" autocomplete="off" spellcheck="false"
+          required>
+      </label>
+      <p class="api-token-note">Paste a scoped Deriv Personal Access Token, not your password. Use read and trade
+        permissions to access demo Options tools. The token is validated with Deriv and held only in server memory for
+        up to 8 hours; it is not saved in this browser.</p>
+      <p class="api-token-status" id="api-token-status" role="status" aria-live="polite" hidden></p>
+      <div class="api-token-actions">
+        <button class="workspace-account-link" type="button" id="api-token-cancel">Cancel</button>
+        <button class="connect-button" id="api-token-submit" type="submit">Validate token</button>
+      </div>
+    </form>
+  </dialog>
+  <nav class="tool-nav" aria-label="Trading tools" role="tablist">
+    <button class="tool-tab dashboard-tab active" id="tab-dashboard" type="button" role="tab" aria-selected="true"
+      aria-controls="panel-builder-app" data-section="dashboard">
+      <span aria-hidden="true">⌂</span>Dashboard
+    </button>
+    <button class="tool-tab" id="tab-bot-builder" type="button" role="tab" aria-selected="false"
+      aria-controls="panel-builder-app" data-section="bot-builder">
+      <span aria-hidden="true">♧</span>Bot Builder
+    </button>
+    <button class="tool-tab" id="tab-bot-store" type="button" role="tab" aria-selected="false"
+      aria-controls="panel-bot-store" data-section="bot-store">
+      <span aria-hidden="true">▦</span>Bot Store
+    </button>
+    <button class="tool-tab" id="tab-hedging-pro" type="button" role="tab" aria-selected="false"
+      aria-controls="panel-hedging-pro" data-section="hedging-pro">
+      <span aria-hidden="true">♙</span>HedgingPro <small>PRO</small>
+    </button>
+    <button class="tool-tab" id="tab-analysis-tool" type="button" role="tab" aria-selected="false"
+      aria-controls="panel-analysis-tool" data-section="analysis-tool">
+      <span aria-hidden="true">▥</span>Analysis Tool
+    </button>
+    <button class="tool-tab" id="tab-charts" type="button" role="tab" aria-selected="false"
+      aria-controls="panel-builder-app" data-section="charts">
+      <span aria-hidden="true">⌁</span>Charts
+    </button>
+    <button class="tool-tab" id="tab-manual-trader" type="button" role="tab" aria-selected="false"
+      aria-controls="panel-manual-trader" data-section="manual-trader">
+      <span aria-hidden="true">☷</span>Manual Trader
+    </button>
+    <button class="tool-tab" id="tab-auto-trades" type="button" role="tab" aria-selected="false"
+      aria-controls="panel-auto-trades" data-section="auto-trades">
+      <span aria-hidden="true">⚙</span>Auto Trades
+    </button>
+    <button class="tool-tab" id="tab-copy-trading" type="button" role="tab" aria-selected="false"
+      aria-controls="panel-copy-trading" data-section="copy-trading">
+      <span aria-hidden="true">♧</span>Copy Trading
+    </button>
+    <button class="tool-tab" id="tab-risk-calculator" type="button" role="tab" aria-selected="false"
+      aria-controls="panel-risk-calculator" data-section="risk-calculator">
+      <span aria-hidden="true">⬡</span>Risk Calculator
+    </button>
+    <button class="tool-tab" id="tab-tutorials" type="button" role="tab" aria-selected="false"
+      aria-controls="panel-tutorials" data-section="tutorials">
+      <span aria-hidden="true">♧</span>Tutorials
+    </button>
+    <button class="tool-tab" id="tab-speed-bot" type="button" role="tab" aria-selected="false"
+      aria-controls="panel-speed-bot" data-section="speed-bot">
+      <span aria-hidden="true">ϟ</span>Speed Bot
+    </button>
+  </nav>
 
-      <section class="dashboard-section">
-        <h2>Auto Trading Bots</h2>
-        <p>Get off manual trading. Create a default bot, import a bot XML file, or upload your own bot from your device.</p>
-
-        <div class="bot-actions">
-          <article class="bot-card">
-            <h3>Default bot</h3>
-            <p>Start with a preconfigured default bot that trades the most common synthetic market setup.</p>
-            <button class="button button-primary" id="createDefaultBot">Create default bot</button>
-          </article>
-
-          <article class="bot-card">
-            <h3>Import XML bot</h3>
-            <p>Upload a bot saved in XML format and run it immediately on your account.</p>
-            <button class="button button-secondary" id="importXmlBtn">Import XML</button>
-            <input id="xmlUpload" type="file" accept=".xml" hidden />
-          </article>
-
-          <article class="bot-card">
-            <h3>Upload your bot</h3>
-            <p>Upload a bot file from your device so you can continue a custom strategy build.</p>
-            <button class="button button-secondary" id="uploadBotBtn">Choose file</button>
-            <input id="botUpload" type="file" accept=".xml,.json,.bot" hidden />
-          </article>
+  <main class="tool-workspace" aria-label="Selected tool section">
+    <dialog class="risk-disclaimer-dialog" id="risk-disclaimer-dialog" aria-labelledby="risk-disclaimer-title"
+      aria-describedby="risk-disclaimer-copy">
+      <div class="risk-disclaimer-heading">
+        <div>
+          <p class="tool-eyebrow">PLEASE READ</p>
+          <h2 id="risk-disclaimer-title">Risk Disclaimer</h2>
         </div>
-      </section>
-
-      <section class="auth-section-dashboard">
-        <div class="auth-container-dashboard">
-          <div class="auth-part">
-            <h3>Get Started Today</h3>
-            <p>Create an account or sign in to manage your trading bots.</p>
-            <div class="auth-buttons">
-              <a href="signup.html" class="button button-primary">Sign up</a>
-              <a href="login.html" class="button button-secondary">Log in</a>
+        <button class="dialog-close" id="risk-disclaimer-close" type="button"
+          aria-label="Close risk disclaimer">×</button>
+      </div>
+      <p id="risk-disclaimer-copy">Derivatives are high risk, and you can lose the full amount paid for a contract.
+        Prices, charts, tick statistics, and calculator results are informational illustrations only; they do not
+        predict future outcomes and are not financial advice.</p>
+      <p>The React Bot Builder supports demo and live accounts. Running a bot on a live account can place real-money
+        trades; test on demo and review the strategy before starting.</p>
+    </dialog>
+    <section class="tool-panel builder-app-panel" id="panel-builder-app" role="tabpanel"
+      aria-labelledby="tab-dashboard">
+      <div class="bot-builder-frame-shell">
+        <iframe id="bot-builder-frame" title="VISION Dashboard, Bot Builder, and Charts" loading="lazy"
+          referrerpolicy="same-origin"></iframe>
+      </div>
+      <button class="risk-disclaimer-trigger" id="risk-disclaimer-open" type="button" aria-label="Open risk disclaimer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3.5 22 21H2L12 3.5Z" fill="currentColor"></path>
+          <path d="M12 9v5.5m0 3h.01" fill="none" stroke="#241b05" stroke-linecap="round" stroke-width="2"></path>
+        </svg>
+        <span>Risk disclaimer</span>
+      </button>
+    </section>
+    <section class="tool-panel" id="panel-bot-store" role="tabpanel" aria-labelledby="tab-bot-store" hidden>
+      <div class="tool-page bot-store-page">
+        <article class="tool-card bot-store-card">
+          <div class="bot-store-controls">
+            <label class="bot-store-search" for="bot-store-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="bot-store-search" type="search" placeholder="Search bot library" autocomplete="off">
+            </label>
+            <div class="bot-store-filters" role="tablist" aria-label="Bot library categories">
+              <button class="bot-store-filter active" type="button" role="tab" aria-selected="true"
+                data-category="all">All Bots</button>
+              <button class="bot-store-filter" type="button" role="tab" aria-selected="false" data-category="my">My
+                Bots</button>
+              <button class="bot-store-filter" type="button" role="tab" aria-selected="false"
+                data-category="premium">Premium Bots</button>
+              <button class="bot-store-filter" type="button" role="tab" aria-selected="false"
+                data-category="no-analysis">No Analysis Bots</button>
+            </div>
+            <p class="bot-store-status" id="bot-store-status" role="status" aria-live="polite">Loading bot collection…
+            </p>
+          </div>
+          <div class="bot-store-grid" id="bot-store-results" aria-label="Available bot files"></div>
+        </article>
+      </div>
+    </section>
+    <section class="tool-panel" id="panel-hedging-pro" role="tabpanel" aria-labelledby="tab-hedging-pro" hidden>
+      <div class="tool-page">
+        <header class="tool-page-heading">
+          <div>
+            <p class="tool-eyebrow">RISK TOOLS</p>
+            <h1>HedgingPro</h1>
+            <p>Plan and compare hypothetical risk scenarios. This feature does not place or hedge orders.</p>
+          </div>
+        </header>
+        <article class="tool-card">
+          <p>Use the editable risk calculator to model stake exposure and illustrative outcomes.</p><button
+            class="tool-primary-button" type="button" data-open-section="risk-calculator">Open Risk Calculator</button>
+        </article>
+      </div>
+    </section>
+    <section class="tool-panel" id="panel-analysis-tool" role="tabpanel" aria-labelledby="tab-analysis-tool" hidden>
+      <div class="tool-page analysis-page">
+        <section class="tool-card analysis-overview" aria-label="Market and tick controls">
+          <div class="analysis-controls">
+            <label class="tool-field">Market
+              <select id="analysis-symbol" aria-label="Analysis market">
+                <option value="R_10">Volatility 10 Index</option>
+                <option value="R_25">Volatility 25 Index</option>
+                <option value="R_50">Volatility 50 Index</option>
+                <option value="R_75">Volatility 75 Index</option>
+                <option value="R_100">Volatility 100 Index</option>
+                <option value="1HZ10V">Volatility 10 (1s) Index</option>
+                <option value="1HZ25V">Volatility 25 (1s) Index</option>
+                <option value="1HZ50V">Volatility 50 (1s) Index</option>
+                <option value="1HZ75V">Volatility 75 (1s) Index</option>
+                <option value="1HZ100V" selected>Volatility 100 (1s) Index</option>
+              </select>
+            </label>
+            <label class="tool-field">Ticks
+              <select id="analysis-tick-count" aria-label="Number of ticks to analyze">
+                <option value="100">100</option>
+                <option value="500">500</option>
+                <option value="1000" selected>1,000</option>
+              </select>
+            </label>
+          </div>
+          <aside class="analysis-price-panel" aria-label="Latest market price">
+            <span>CURRENT PRICE</span>
+            <strong id="analysis-current-price">—</strong>
+            <small id="analysis-sample-count">0 / 1,000 ticks</small>
+          </aside>
+        </section>
+        <section class="tool-card analysis-frequency-card" aria-label="Last digit frequency">
+          <div class="tool-card-heading">
+            <h2>Digit Frequency</h2><span class="analysis-latest-digit" id="analysis-latest-digit">Latest digit —</span>
+          </div>
+          <div class="analysis-frequency-legend" aria-label="Frequency color key">
+            <span><i class="analysis-rank-most"></i>Most appearing</span><span><i
+                class="analysis-rank-second-most"></i>Second most</span><span><i
+                class="analysis-rank-second-least"></i>Second least</span><span><i class="analysis-rank-least"></i>Least
+              appearing</span><span><i class="analysis-latest-key"></i>Latest tick</span>
+          </div>
+          <div class="analysis-digit-grid" id="analysis-digit-grid" role="group"
+            aria-label="Recent last-digit frequency">
+            <div class="analysis-digit" data-analysis-digit="0">
+              <div class="analysis-digit-ring"><strong>0</strong><span>—</span></div><small> </small>
+            </div>
+            <div class="analysis-digit" data-analysis-digit="1">
+              <div class="analysis-digit-ring"><strong>1</strong><span>—</span></div><small> </small>
+            </div>
+            <div class="analysis-digit" data-analysis-digit="2">
+              <div class="analysis-digit-ring"><strong>2</strong><span>—</span></div><small> </small>
+            </div>
+            <div class="analysis-digit" data-analysis-digit="3">
+              <div class="analysis-digit-ring"><strong>3</strong><span>—</span></div><small> </small>
+            </div>
+            <div class="analysis-digit" data-analysis-digit="4">
+              <div class="analysis-digit-ring"><strong>4</strong><span>—</span></div><small> </small>
+            </div>
+            <div class="analysis-digit" data-analysis-digit="5">
+              <div class="analysis-digit-ring"><strong>5</strong><span>—</span></div><small> </small>
+            </div>
+            <div class="analysis-digit" data-analysis-digit="6">
+              <div class="analysis-digit-ring"><strong>6</strong><span>—</span></div><small> </small>
+            </div>
+            <div class="analysis-digit" data-analysis-digit="7">
+              <div class="analysis-digit-ring"><strong>7</strong><span>—</span></div><small> </small>
+            </div>
+            <div class="analysis-digit" data-analysis-digit="8">
+              <div class="analysis-digit-ring"><strong>8</strong><span>—</span></div><small> </small>
+            </div>
+            <div class="analysis-digit" data-analysis-digit="9">
+              <div class="analysis-digit-ring"><strong>9</strong><span>—</span></div><small> </small>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section class="dashboard-section">
-        <h2>Trading Instruments</h2>
-        <div class="instruments-preview">
-          <article class="instrument-preview">
-            <h3>Synthetic Indices</h3>
-            <p>24/7 AI-generated volatile indices for constant trading opportunities.</p>
-            <span class="status-badge available">Available</span>
+        </section>
+        <div class="analysis-stat-grid">
+          <article class="tool-card analysis-stat-card">
+            <div class="analysis-card-heading">
+              <h2>Over/Under Analysis</h2><span class="analysis-result-badge"
+                id="analysis-over-under-result">Waiting</span>
+            </div>
+            <p class="analysis-picker-label">Compare each tick with digit</p>
+            <div class="analysis-digit-picker" id="analysis-over-under-picker" role="group"
+              aria-label="Select over and under threshold digit"></div>
+            <div class="analysis-metric">
+              <div><span>Over</span><strong id="analysis-over-rate">—</strong></div>
+              <div class="analysis-progress"><i id="analysis-over-bar"></i></div>
+            </div>
+            <div class="analysis-metric">
+              <div><span>Under</span><strong id="analysis-under-rate">—</strong></div>
+              <div class="analysis-progress"><i id="analysis-under-bar"></i></div>
+            </div>
+            <div class="analysis-sequence"><span>RECENT SEQUENCE</span>
+              <div id="analysis-over-under-sequence"></div>
+            </div>
           </article>
-          <article class="instrument-preview">
-            <h3>CFDs</h3>
-            <p>Contract for Differences with up to 50x leverage on forex, stocks, and commodities.</p>
-            <span class="status-badge available">Available</span>
+          <article class="tool-card analysis-stat-card">
+            <div class="analysis-card-heading">
+              <h2>Matches/Differs Analysis</h2><span class="analysis-result-badge"
+                id="analysis-match-result">Waiting</span>
+            </div>
+            <p class="analysis-picker-label">Compare with digit</p>
+            <div class="analysis-digit-picker" id="analysis-match-picker" role="group" aria-label="Select match digit">
+            </div>
+            <div class="analysis-metric">
+              <div><span>Matches</span><strong id="analysis-match-rate">—</strong></div>
+              <div class="analysis-progress"><i id="analysis-match-bar"></i></div>
+            </div>
+            <div class="analysis-metric">
+              <div><span>Differs</span><strong id="analysis-differ-rate">—</strong></div>
+              <div class="analysis-progress"><i id="analysis-differ-bar"></i></div>
+            </div>
+            <div class="analysis-sequence"><span>RECENT SEQUENCE</span>
+              <div id="analysis-match-sequence"></div>
+            </div>
           </article>
-          <article class="instrument-preview">
-            <h3>Step Index</h3>
-            <p>Advanced index with step-wise volatility for experienced traders.</p>
-            <span class="status-badge available">Available</span>
+          <article class="tool-card analysis-stat-card">
+            <div class="analysis-card-heading">
+              <h2>Even/Odd Analysis</h2><span class="analysis-result-badge" id="analysis-even-odd-result">Waiting</span>
+            </div>
+            <div class="analysis-metric">
+              <div><span>Even</span><strong id="analysis-even-rate">—</strong></div>
+              <div class="analysis-progress"><i id="analysis-even-bar"></i></div>
+            </div>
+            <div class="analysis-metric">
+              <div><span>Odd</span><strong id="analysis-odd-rate">—</strong></div>
+              <div class="analysis-progress"><i id="analysis-odd-bar"></i></div>
+            </div>
+            <div class="analysis-sequence"><span>RECENT SEQUENCE</span>
+              <div id="analysis-even-odd-sequence"></div>
+            </div>
+          </article>
+          <article class="tool-card analysis-stat-card">
+            <div class="analysis-card-heading">
+              <h2>Rise/Fall Analysis</h2><span class="analysis-result-badge"
+                id="analysis-rise-fall-result">Waiting</span>
+            </div>
+            <div class="analysis-metric">
+              <div><span>Rise</span><strong id="analysis-rise-rate">—</strong></div>
+              <div class="analysis-progress"><i id="analysis-rise-bar"></i></div>
+            </div>
+            <div class="analysis-metric">
+              <div><span>Fall</span><strong id="analysis-fall-rate">—</strong></div>
+              <div class="analysis-progress"><i id="analysis-fall-bar"></i></div>
+            </div>
+            <div class="analysis-sequence"><span>RECENT SEQUENCE</span>
+              <div id="analysis-rise-fall-sequence"></div>
+            </div>
           </article>
         </div>
-      </section>
-    </div>
-
-    <!-- Sidebar -->
-    <aside class="dashboard-sidebar">
-      <div class="sidebar-tabs">
-        <button class="sidebar-tab active">Summary</button>
+        <p class="analysis-disclaimer">Analysis is calculated from the selected sample of public Deriv ticks. It is
+          descriptive only and does not create a trading signal or guarantee an outcome.</p>
       </div>
-
-      <div class="sidebar-content">
-        <div class="sidebar-panel sidebar-panel-summary">
-          <div class="summary-card">
-            <div class="summary-label">Total Stake</div>
-            <div class="summary-value">0.00 USD</div>
-          </div>
-          <div class="summary-card">
-            <div class="summary-label">Total Payout</div>
-            <div class="summary-value">0.00 USD</div>
-          </div>
-          <div class="summary-card">
-            <div class="summary-label">No. of Runs</div>
-            <div class="summary-value">0</div>
-          </div>
-          <div class="summary-card">
-            <div class="summary-label">Contracts Lost</div>
-            <div class="summary-value">0</div>
-          </div>
-          <div class="summary-card">
-            <div class="summary-label">Contracts Won</div>
-            <div class="summary-value">0</div>
-          </div>
-          <div class="summary-card">
-            <div class="summary-label">Total Profit/Loss</div>
-            <div class="summary-value profit">0.00 USD</div>
-          </div>
+    </section>
+    <section class="tool-panel" id="panel-manual-trader" role="tabpanel" aria-labelledby="tab-manual-trader" hidden>
+      <div class="tool-page">
+        <div class="manual-trader-layout">
+          <form class="tool-card trade-ticket" id="manual-trader-form">
+            <div class="tool-card-heading">
+              <div>
+                <p class="tool-eyebrow">DIGIT CONTRACTS</p>
+                <h2>Over / Under</h2>
+              </div><span class="live-badge"><span></span>Manual</span>
+            </div>
+            <div class="manual-controls-grid">
+              <label class="tool-field">Market
+                <select id="manual-symbol" name="symbol">
+                  <option value="R_10">Volatility 10 Index</option>
+                  <option value="R_25">Volatility 25 Index</option>
+                  <option value="R_50">Volatility 50 Index</option>
+                  <option value="R_75">Volatility 75 Index</option>
+                  <option value="R_100">Volatility 100 Index</option>
+                  <option value="1HZ10V">Volatility 10 (1s) Index</option>
+                  <option value="1HZ25V">Volatility 25 (1s) Index</option>
+                  <option value="1HZ50V">Volatility 50 (1s) Index</option>
+                  <option value="1HZ75V">Volatility 75 (1s) Index</option>
+                  <option value="1HZ100V" selected>Volatility 100 (1s) Index</option>
+                </select>
+              </label>
+              <label class="tool-field">Trade type
+                <select id="manual-contract-type" name="contractType">
+                  <option value="DIGITOVER" selected>Over</option>
+                  <option value="DIGITUNDER">Under</option>
+                </select>
+              </label>
+              <label class="tool-field">Number of ticks
+                <select id="manual-tick-count" aria-label="Ticks used for digit statistics">
+                  <option value="100">100</option>
+                  <option value="500">500</option>
+                  <option value="1000" selected>1,000</option>
+                </select>
+              </label>
+              <label class="tool-field">Prediction
+                <select id="manual-prediction" name="prediction">
+                  <option value="0">0</option>
+                  <option value="1" selected>1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                </select>
+              </label>
+            </div>
+            <section class="manual-digit-panel" aria-label="Live last-digit statistics">
+              <div class="manual-current-tick">
+                <p class="tool-eyebrow">CURRENT TICK</p>
+                <strong id="manual-current-tick">—</strong>
+                <span class="manual-feed-status" id="manual-feed-status" role="status" aria-live="polite">Tick feed is
+                  idle</span>
+              </div>
+              <section class="manual-movement" aria-label="Recent market movement">
+                <div class="manual-movement-heading">
+                  <div>
+                    <p class="tool-eyebrow">CURRENT MARKET MOVEMENT</p><span id="manual-movement-symbol">Volatility 100
+                      (1s) Index</span>
+                  </div>
+                  <div class="manual-movement-summary" id="manual-movement-summary" data-direction="flat" role="status"
+                    aria-live="polite">Waiting for tick movement</div>
+                </div>
+                <div class="manual-movement-chart-wrap"><canvas id="manual-movement-chart"
+                    aria-label="Recent live tick price movement"></canvas></div>
+                <p class="manual-movement-caption">Movement compares the latest tick with the previous tick. The chart
+                  shows recent prices; neither predicts the next outcome.</p>
+              </section>
+              <div class="digit-frequency-legend" aria-label="Digit frequency color key">
+                <span><i class="rank-color-most"></i>Most frequent</span><span><i class="rank-color-second-most"></i>2nd
+                  most</span><span><i class="rank-color-least"></i>Least frequent</span><span><i
+                    class="rank-color-second-least"></i>2nd least</span>
+              </div>
+              <div class="digit-frequency-grid" id="manual-digit-distribution" role="group"
+                aria-label="Last digit frequency in the selected tick history">
+                <div class="digit-frequency" data-digit="0">
+                  <div class="digit-ring"><strong>0</strong><span class="digit-percentage">—</span></div>
+                  <div class="digit-frequency-track"><span class="digit-frequency-fill"></span></div><span
+                    class="digit-current-marker" aria-hidden="true"></span>
+                </div>
+                <div class="digit-frequency" data-digit="1">
+                  <div class="digit-ring"><strong>1</strong><span class="digit-percentage">—</span></div>
+                  <div class="digit-frequency-track"><span class="digit-frequency-fill"></span></div><span
+                    class="digit-current-marker" aria-hidden="true"></span>
+                </div>
+                <div class="digit-frequency" data-digit="2">
+                  <div class="digit-ring"><strong>2</strong><span class="digit-percentage">—</span></div>
+                  <div class="digit-frequency-track"><span class="digit-frequency-fill"></span></div><span
+                    class="digit-current-marker" aria-hidden="true"></span>
+                </div>
+                <div class="digit-frequency" data-digit="3">
+                  <div class="digit-ring"><strong>3</strong><span class="digit-percentage">—</span></div>
+                  <div class="digit-frequency-track"><span class="digit-frequency-fill"></span></div><span
+                    class="digit-current-marker" aria-hidden="true"></span>
+                </div>
+                <div class="digit-frequency" data-digit="4">
+                  <div class="digit-ring"><strong>4</strong><span class="digit-percentage">—</span></div>
+                  <div class="digit-frequency-track"><span class="digit-frequency-fill"></span></div><span
+                    class="digit-current-marker" aria-hidden="true"></span>
+                </div>
+                <div class="digit-frequency" data-digit="5">
+                  <div class="digit-ring"><strong>5</strong><span class="digit-percentage">—</span></div>
+                  <div class="digit-frequency-track"><span class="digit-frequency-fill"></span></div><span
+                    class="digit-current-marker" aria-hidden="true"></span>
+                </div>
+                <div class="digit-frequency" data-digit="6">
+                  <div class="digit-ring"><strong>6</strong><span class="digit-percentage">—</span></div>
+                  <div class="digit-frequency-track"><span class="digit-frequency-fill"></span></div><span
+                    class="digit-current-marker" aria-hidden="true"></span>
+                </div>
+                <div class="digit-frequency" data-digit="7">
+                  <div class="digit-ring"><strong>7</strong><span class="digit-percentage">—</span></div>
+                  <div class="digit-frequency-track"><span class="digit-frequency-fill"></span></div><span
+                    class="digit-current-marker" aria-hidden="true"></span>
+                </div>
+                <div class="digit-frequency" data-digit="8">
+                  <div class="digit-ring"><strong>8</strong><span class="digit-percentage">—</span></div>
+                  <div class="digit-frequency-track"><span class="digit-frequency-fill"></span></div><span
+                    class="digit-current-marker" aria-hidden="true"></span>
+                </div>
+                <div class="digit-frequency" data-digit="9">
+                  <div class="digit-ring"><strong>9</strong><span class="digit-percentage">—</span></div>
+                  <div class="digit-frequency-track"><span class="digit-frequency-fill"></span></div><span
+                    class="digit-current-marker" aria-hidden="true"></span>
+                </div>
+              </div>
+              <p class="digit-history-note">Frequencies describe the selected recent tick sample; they are not
+                predictions of future outcomes.</p>
+            </section>
+            <div class="account-context" id="manual-account-context" role="status" aria-live="polite">Log in with Deriv
+              to load the active demo account and its currency.</div>
+            <div class="tool-field-row">
+              <label class="tool-field">Stake
+                <input id="manual-amount" name="amount" type="number" min="0.01" max="10000" step="0.01" value="1"
+                  required>
+              </label>
+              <label class="tool-field">Contract duration
+                <select id="manual-duration" name="duration">
+                  <option value="1" selected>1 tick</option>
+                  <option value="2">2 ticks</option>
+                  <option value="3">3 ticks</option>
+                  <option value="5">5 ticks</option>
+                  <option value="10">10 ticks</option>
+                </select>
+              </label>
+            </div>
+            <p class="tool-risk-note">Review the active account, threshold and quoted payout before buying. The full
+              stake can be lost. Stake limit: 10,000 account-currency units per order.</p>
+            <button class="tool-primary-button" id="request-quote" type="submit">Get live quote</button>
+            <p class="tool-feedback" id="manual-trader-status" role="status" aria-live="polite"></p>
+          </form>
+          <aside class="tool-card quote-card" id="manual-quote" hidden>
+            <div class="tool-card-heading">
+              <div>
+                <p class="tool-eyebrow">PRICE PROPOSAL</p>
+                <h2>Review before buying</h2>
+              </div><span class="quote-expiry" id="quote-expiry"></span>
+            </div>
+            <dl class="quote-details" id="quote-details"></dl>
+            <p class="quote-longcode" id="quote-longcode"></p>
+            <label class="trade-confirmation"><input id="trade-confirm" type="checkbox"><span id="trade-confirm-copy">I
+                understand this submits an order to my connected Deriv account and I can lose the full
+                stake.</span></label>
+            <button class="tool-primary-button" id="place-trade" type="button" disabled>Place order</button>
+          </aside>
         </div>
       </div>
-
-      <button class="reset-btn">Reset</button>
-
-      <div class="sidebar-footer">
-        <p><small>Ready to trade? Click "Run" to start your bot.</small></p>
+    </section>
+    <section class="tool-panel" id="panel-auto-trades" role="tabpanel" aria-labelledby="tab-auto-trades" hidden>
+      <div class="tool-page">
+        <header class="tool-page-heading">
+          <div>
+            <p class="tool-eyebrow">AUTOMATED TRADING</p>
+            <h1>Auto Trades</h1>
+            <p>Open the Deriv Bot Builder. It supports demo and live accounts; bots on live accounts can place
+              real-money trades.</p>
+          </div>
+        </header>
+        <div class="shortcut-grid"><button class="shortcut-card" type="button" data-open-section="bot-builder"><span
+              class="shortcut-icon">♧</span><strong>Open Bot Builder</strong><small>Build a strategy and choose your
+              Deriv account there</small><span class="shortcut-arrow">→</span></button><button class="shortcut-card"
+            type="button" data-open-section="charts"><span class="shortcut-icon">⌁</span><strong>Review live
+              charts</strong><small>Inspect Deriv market candles and ticks</small><span
+              class="shortcut-arrow">→</span></button></div>
       </div>
-    </aside>
+    </section>
+    <section class="tool-panel" id="panel-copy-trading" role="tabpanel" aria-labelledby="tab-copy-trading" hidden>
+      <div class="tool-page">
+        <header class="tool-page-heading">
+          <div>
+            <p class="tool-eyebrow">COPY TRADING</p>
+            <h1>Copy Trading</h1>
+            <p>Browse the existing copy-trading information page. VISION does not copy orders or manage positions.</p>
+          </div>
+        </header>
+        <article class="tool-card">
+          <h2>Continue to copy trading information</h2>
+          <p>Review how the existing preview works before connecting or trading on Deriv.</p><a
+            class="tool-primary-button" href="copy-trading.html">Open Copy Trading page</a><a
+            class="tool-secondary-link" href="https://app.deriv.com/" target="_blank" rel="noopener noreferrer">Open
+            Deriv ↗</a>
+        </article>
+      </div>
+    </section>
+    <section class="tool-panel" id="panel-risk-calculator" role="tabpanel" aria-labelledby="tab-risk-calculator" hidden>
+      <div class="tool-page">
+        <header class="tool-page-heading">
+          <div>
+            <p class="tool-eyebrow">ILLUSTRATIVE ONLY</p>
+            <h1>Risk Calculator</h1>
+            <p>Adjust assumptions to explore hypothetical risk and equity changes. This is not financial advice, a
+              forecast, or a trading signal.</p>
+          </div>
+        </header>
+        <div class="risk-layout">
+          <form class="tool-card risk-controls" id="risk-calculator-form">
+            <div class="tool-card-heading">
+              <div>
+                <p class="tool-eyebrow">EDIT ASSUMPTIONS</p>
+                <h2>Scenario inputs</h2>
+              </div>
+            </div>
+            <label class="tool-field">Starting balance<input id="risk-balance" type="number" min="1" max="100000000"
+                step="0.01" value="1000"></label>
+            <label class="tool-field">Risk per trade (%)<input id="risk-percent" type="number" min="0.01" max="100"
+                step="0.01" value="1"></label>
+            <label class="tool-field">Hypothetical win rate (%)<input id="risk-win-rate" type="number" min="0" max="100"
+                step="1" value="50"></label>
+            <label class="tool-field">Reward / risk ratio<input id="risk-reward-ratio" type="number" min="0" max="20"
+                step="0.1" value="1.5"></label>
+            <label class="tool-field">Number of trades<input id="risk-trades" type="number" min="1" max="200" step="1"
+                value="30"></label>
+          </form>
+          <section class="tool-card risk-results" aria-live="polite">
+            <div class="tool-card-heading">
+              <div>
+                <p class="tool-eyebrow">MODEL OUTPUT</p>
+                <h2>Illustrative scenario</h2>
+              </div>
+            </div>
+            <div class="risk-metrics">
+              <div><span>Risk amount per trade (balance units)</span><strong id="risk-amount">—</strong></div>
+              <div><span>Modeled ending balance (units)</span><strong id="risk-ending-balance">—</strong></div>
+              <div><span>Modeled change (units)</span><strong id="risk-change">—</strong></div>
+            </div>
+            <div class="risk-chart-wrap"><canvas id="risk-projection-chart"
+                aria-label="Illustrative risk projection chart"></canvas></div>
+            <p class="tool-feedback" id="risk-calculator-status" role="status" aria-live="polite"></p>
+            <p class="tool-chart-caption">Model compounds the configured win-rate and reward/risk assumptions on every
+              trade; actual results can differ, including total loss.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="tool-panel" id="panel-tutorials" role="tabpanel" aria-labelledby="tab-tutorials" hidden>
+      <div class="tool-page">
+        <header class="tool-page-heading">
+          <div>
+            <p class="tool-eyebrow">LEARN</p>
+            <h1>Tutorials</h1>
+            <p>Use these tools to understand live data and risk controls.</p>
+          </div>
+        </header>
+        <div class="shortcut-grid"><button class="shortcut-card" type="button" data-open-section="charts"><span
+              class="shortcut-icon">⌁</span><strong>Reading charts</strong><small>Open live OHLC candles</small><span
+              class="shortcut-arrow">→</span></button><button class="shortcut-card" type="button"
+            data-open-section="risk-calculator"><span class="shortcut-icon">⬡</span><strong>Risk
+              scenarios</strong><small>Explore illustrative calculations</small><span
+              class="shortcut-arrow">→</span></button></div>
+      </div>
+    </section>
+    <section class="tool-panel" id="panel-speed-bot" role="tabpanel" aria-labelledby="tab-speed-bot" hidden>
+      <div class="tool-page">
+        <header class="tool-page-heading">
+          <div>
+            <p class="tool-eyebrow">DRAFT TOOLS</p>
+            <h1>Speed Bot</h1>
+            <p>Automation is intentionally disabled. Edit a non-executable strategy draft in Bot Builder instead.</p>
+          </div>
+        </header><button class="tool-primary-button" type="button" data-open-section="bot-builder">Open Bot
+          Builder</button>
+      </div>
+    </section>
   </main>
-
-  <footer class="site-footer">
-    <p>🎯 VISION.COM • Trade responsibly • KYC verification required before account activation.</p>
-    <p>Professional trading platform powered by Deriv</p>
-  </footer>
-  <script src="assets/script.js"></script>
+  <script src="/api/config.js"></script>
+  <script src="assets/sections.js"></script>
+  <script src="assets/platform.js"></script>
+  <script src="assets/tools.js"></script>
+  <script src="assets/bot-store.js"></script>
 </body>
+
 </html>

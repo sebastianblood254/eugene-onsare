@@ -1,3 +1,7 @@
 node_modules/
+/bot-builder/
 .DS_Store
 *.log
+.env
+.env.*
+!.env.example

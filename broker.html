@@ -3,62 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VISION.COM | Broker Integration</title>
-  <link rel="stylesheet" href="assets/style.css" />
+  <title>VISION | Deriv connection</title>
+  <link rel="stylesheet" href="assets/platform.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">VISION.COM</a>
-      <nav class="site-nav">
-        <a href="index.html" class="nav-item">Dashboard</a>
-        <a href="trade.html" class="nav-item">Trade</a>
-        <a href="broker.html" class="nav-item active">Broker</a>
-        <a href="kyc.html" class="nav-item">KYC</a>
-        <a href="signup.html" class="nav-item">Sign Up</a>
-        <a href="login.html" class="nav-item">Login</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">V</span><span>VISION<span class="brand-dot">.</span></span></a>
+      <p class="sidebar-caption">TRADING WORKSPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="side-link" href="index.html"><span>▦</span>Dashboard</a>
+        <a class="side-link" href="free-bots.html"><span>⌘</span>Free bots</a>
+        <a class="side-link" href="dcircles.html"><span>◉</span>D'Circles</a>
+        <a class="side-link" href="trade.html"><span>◌</span>Markets</a>
+        <a class="side-link" href="https://app.deriv.com/" target="_blank" rel="noopener noreferrer"><span>↗</span>DTrader <small>Deriv</small></a>
+        <a class="side-link" href="copy-trading.html"><span>⤴</span>Copy trading</a>
       </nav>
+      <div class="sidebar-bottom"><div class="connection-note"><span class="status-dot"></span><span>Public market feed<br /><small id="feed-status">Connecting to Deriv…</small></span></div><a class="side-link muted-link" href="broker.html">Connection details</a><p class="sidebar-disclaimer">VISION is an independent interface concept, not an official Deriv website.</p></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div><span class="eyebrow">INTEGRATION</span><h1>Deriv connection</h1></div><div class="topbar-actions"><div class="account-switch" role="group" aria-label="Choose account mode"><button type="button" class="mode-button active" data-account-mode="demo" aria-pressed="true">Demo</button><button type="button" class="mode-button" data-account-mode="real" aria-pressed="false">Real</button></div><a class="button button-light" href="https://app.deriv.com/" target="_blank" rel="noopener noreferrer">Open Deriv ↗</a></div></header>
+      <main class="page-content">
+        <section class="content-hero"><div><p class="eyebrow">PUBLIC MARKET DATA</p><h2>Connected to Deriv's WebSocket API.</h2><p>The market watch subscribes to public tick streams directly from Deriv. It does not need an account token. Private account data and trades are intentionally not requested by this prototype.</p></div><a class="button button-primary" href="https://api.deriv.com/" target="_blank" rel="noopener noreferrer">Deriv API docs ↗</a></section>
+        <section class="section-block"><div class="section-heading"><div><p class="eyebrow">WHAT'S CONNECTED</p><h2>Integration boundaries</h2></div></div><div class="cards-grid">
+          <article class="info-card"><span class="card-kicker">LIVE PUBLIC STREAM</span><h3>Market ticks</h3><p>Browser WebSocket subscriptions display public synthetic-index ticks when the network and Deriv API are available.</p></article>
+          <article class="info-card"><span class="card-kicker">OFFICIAL HANDOFF</span><h3>Demo and real accounts</h3><p>Account login, balances, deposits, withdrawals, and order entry stay on Deriv's official website. VISION does not collect account credentials or API tokens.</p><a class="button button-outline" href="https://app.deriv.com/" target="_blank" rel="noopener noreferrer">Go to Deriv ↗</a></article>
+          <article class="info-card"><span class="card-kicker">PRODUCTION REQUIREMENTS</span><h3>Register your application</h3><p>Set your registered Deriv app ID before deployment. Review Deriv's OAuth, API, branding, and regional requirements before enabling private account integration.</p></article>
+        </div></section>
+        <div class="subtle-note">The supplied Deriv API repository documents app ID <code>1089</code> as a testing example; this project uses it only as a default for public tick subscriptions. Set <code>DERIV_APP_ID</code> to your own registered app ID in production. No private API integration or real trade execution is implemented.</div>
+      </main>
+      <footer class="page-footer">The Deriv API and Deriv marks belong to their respective owners. VISION is an independent prototype.</footer>
     </div>
-  </header>
-
-  <main class="container page-content">
-    <section class="page-hero">
-      <h1>Broker API integration</h1>
-      <p>This page shows a sample brokerage integration flow. In production, replace the mock endpoints with a real broker API such as Deriv.com.</p>
-    </section>
-
-    <section class="broker-panel">
-      <div class="broker-card">
-        <h2>Live broker demo</h2>
-        <p>Use the buttons below to simulate a broker session, fetch account details, and request a sample market quote from the backend.</p>
-        <div class="button-row">
-          <button id="connectBroker" class="button button-primary">Connect to broker</button>
-          <button id="fetchQuote" class="button button-secondary">Fetch market quote</button>
-          <button id="fetchAccount" class="button button-secondary">Fetch account</button>
-        </div>
-      </div>
-
-      <div id="brokerOutput" class="api-card">
-        <h3>Broker output</h3>
-        <pre id="brokerJson">No broker data fetched yet.</pre>
-      </div>
-    </section>
-
-    <section class="details">
-      <h2>How integration works</h2>
-      <ul>
-        <li>Login and user authentication happen before broker access.</li>
-        <li>KYC approval is required before trading through a broker API.</li>
-        <li>Broker endpoints should be proxied through a secure backend for credentials and session management.</li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>VISION.COM • Broker API integration sample for trading apps.</p>
-    </div>
-  </footer>
-  <script src="assets/script.js"></script>
+  </div>
+  <script src="/api/config.js"></script><script src="assets/platform.js"></script>
 </body>
 </html>

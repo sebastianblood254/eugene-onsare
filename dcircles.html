@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISION | D'Circles</title>
+  <link rel="stylesheet" href="assets/platform.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">V</span><span>VISION<span class="brand-dot">.</span></span></a>
+      <p class="sidebar-caption">TRADING WORKSPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="side-link" href="index.html"><span>▦</span>Dashboard</a>
+        <a class="side-link" href="free-bots.html"><span>⌘</span>Free bots</a>
+        <a class="side-link active" href="dcircles.html"><span>◉</span>D'Circles</a>
+        <a class="side-link" href="trade.html"><span>◌</span>Markets</a>
+        <a class="side-link" href="https://app.deriv.com/" target="_blank" rel="noopener noreferrer"><span>↗</span>DTrader <small>Deriv</small></a>
+        <a class="side-link" href="copy-trading.html"><span>⤴</span>Copy trading</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="connection-note"><span class="status-dot"></span><span>Public market feed<br /><small id="feed-status">Connecting to Deriv…</small></span></div><a class="side-link muted-link" href="broker.html">Connection details</a><p class="sidebar-disclaimer">VISION is an independent interface concept, not an official Deriv website.</p></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div><span class="eyebrow">COMMUNITY</span><h1>D'Circles</h1></div><div class="topbar-actions"><div class="account-switch" role="group" aria-label="Choose account mode"><button type="button" class="mode-button active" data-account-mode="demo" aria-pressed="true">Demo</button><button type="button" class="mode-button" data-account-mode="real" aria-pressed="false">Real</button></div><a class="button button-light" href="https://app.deriv.com/" target="_blank" rel="noopener noreferrer">Open Deriv ↗</a></div></header>
+      <main class="page-content">
+        <section class="content-hero"><div><p class="eyebrow">LEARN TOGETHER</p><h2>Find your trading circle.</h2><p>Explore community spaces around market discussions, strategy education, and responsible trading habits. The listings below are examples for this site concept, not live Deriv communities.</p></div></section>
+        <section class="section-block"><div class="section-heading"><div><p class="eyebrow">COMMUNITY SPACES</p><h2>Explore circles</h2></div></div>
+          <div class="cards-grid">
+            <article class="info-card"><span class="card-kicker">MARKET EDUCATION</span><h3>Market learners</h3><p>Discuss chart basics, market terminology, and ways to practice without risking real funds.</p><button class="button button-outline" type="button" data-join-circle>Explore circle</button></article>
+            <article class="info-card"><span class="card-kicker">SYNTHETIC INDICES</span><h3>Synthetic markets</h3><p>Share observations about synthetic indices and learn how volatility and contract types work.</p><button class="button button-outline" type="button" data-join-circle>Explore circle</button></article>
+            <article class="info-card"><span class="card-kicker">RISK & ROUTINES</span><h3>Responsible trading</h3><p>Exchange ideas on setting limits, taking breaks, and understanding the risk of derivatives.</p><button class="button button-outline" type="button" data-join-circle>Explore circle</button></article>
+          </div>
+        </section>
+        <div class="subtle-note">Community membership and messaging are not connected in this prototype. Never treat group posts or shared strategies as financial advice, and never share passwords, API tokens, or identity documents in a community.</div>
+      </main>
+      <footer class="page-footer">VISION community previews are illustrative and are not operated by Deriv.</footer>
+    </div>
+  </div>
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+  <script src="/api/config.js"></script><script src="assets/platform.js"></script>
+</body>
+</html>

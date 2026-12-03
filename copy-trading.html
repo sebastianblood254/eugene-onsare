@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISION | Copy trading</title>
+  <link rel="stylesheet" href="assets/platform.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">V</span><span>VISION<span class="brand-dot">.</span></span></a>
+      <p class="sidebar-caption">TRADING WORKSPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="side-link" href="index.html"><span>▦</span>Dashboard</a>
+        <a class="side-link" href="free-bots.html"><span>⌘</span>Free bots</a>
+        <a class="side-link" href="dcircles.html"><span>◉</span>D'Circles</a>
+        <a class="side-link" href="trade.html"><span>◌</span>Markets</a>
+        <a class="side-link" href="https://app.deriv.com/" target="_blank" rel="noopener noreferrer"><span>↗</span>DTrader <small>Deriv</small></a>
+        <a class="side-link active" href="copy-trading.html"><span>⤴</span>Copy trading</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="connection-note"><span class="status-dot"></span><span>Public market feed<br /><small id="feed-status">Connecting to Deriv…</small></span></div><a class="side-link muted-link" href="broker.html">Connection details</a><p class="sidebar-disclaimer">VISION is an independent interface concept, not an official Deriv website.</p></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div><span class="eyebrow">FOLLOW STRATEGIES</span><h1>Copy trading</h1></div><div class="topbar-actions"><div class="account-switch" role="group" aria-label="Choose account mode"><button type="button" class="mode-button active" data-account-mode="demo" aria-pressed="true">Demo</button><button type="button" class="mode-button" data-account-mode="real" aria-pressed="false">Real</button></div><a class="button button-light" href="https://app.deriv.com/" target="_blank" rel="noopener noreferrer">Open Deriv ↗</a></div></header>
+      <main class="page-content">
+        <section class="content-hero"><div><p class="eyebrow">COPY TRADING PREVIEW</p><h2>Understand before you follow.</h2><p>Compare strategy descriptions and think through risk limits before connecting any copy-trading service. This page does not receive provider performance data or copy orders.</p></div></section>
+        <section class="section-block"><div class="section-heading"><div><p class="eyebrow">ILLUSTRATIVE PROFILES</p><h2>Strategy examples</h2></div></div>
+          <div class="cards-grid">
+            <article class="info-card"><span class="card-kicker">EXAMPLE PROFILE · NOT A REAL PROVIDER</span><h3>Steady pace</h3><p>Example profile for discussing trade frequency, exposure limits, and how to review a strategy's risk.</p><div class="provider-risk">No verified results are shown. Sample information only; performance is not guaranteed.</div><button class="button button-outline" type="button" data-demo-action>Review in demo</button></article>
+            <article class="info-card"><span class="card-kicker">EXAMPLE PROFILE · NOT A REAL PROVIDER</span><h3>Market explorer</h3><p>Example profile to illustrate how a follower might compare markets, holding periods, and strategy rules.</p><div class="provider-risk">No verified results are shown. Sample information only; performance is not guaranteed.</div><button class="button button-outline" type="button" data-demo-action>Review in demo</button></article>
+            <article class="info-card"><span class="card-kicker">EXAMPLE PROFILE · NOT A REAL PROVIDER</span><h3>Risk-first approach</h3><p>Example profile focused on the questions to ask about drawdown, stop conditions, and capital at risk.</p><div class="provider-risk">No verified results are shown. Sample information only; performance is not guaranteed.</div><button class="button button-outline" type="button" data-demo-action>Review in demo</button></article>
+          </div>
+        </section>
+        <div class="subtle-note"><strong>Important:</strong> Copying another trader can magnify losses as well as gains. Confirm the service is available to you, understand its fees and risk controls, and connect only through the provider's official, secure flow. For Deriv account services, visit Deriv directly.</div>
+      </main>
+      <footer class="page-footer">Provider cards and actions on this page are placeholders. No copy-trading service is connected.</footer>
+    </div>
+  </div>
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+  <script src="/api/config.js"></script><script src="assets/platform.js"></script>
+</body>
+</html>

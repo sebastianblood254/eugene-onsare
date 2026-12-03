@@ -557,11 +557,6 @@ body {
   padding: 0.9rem 1.4rem;
 }
 
-.auth-page {
-  padding: 2rem 0;
-}
-
-.auth-content,
 .kyc-form-wrap {
   display: grid;
   gap: 2rem;
@@ -569,9 +564,7 @@ body {
   margin: 0 auto;
 }
 
-.auth-form,
 .kyc-form,
-.status-card,
 .kyc-success {
   display: grid;
   gap: 1.25rem;
@@ -581,9 +574,7 @@ body {
   border-radius: 18px;
 }
 
-.auth-form h2,
 .kyc-form h2,
-.status-card h2,
 .kyc-success h2 {
   margin: 0;
   color: #0f172a;
